@@ -1,0 +1,150 @@
+<div class="site-heading-actions">
+  <button class="product-action product-action-add" type="button">
+    <i class="fa-solid fa-plus"></i>
+    <span>Thêm sản phẩm</span>
+  </button>
+</div>
+
+<div class="site-filter-card">
+  <div class="site-search">
+    <i class="fa-solid fa-magnifying-glass"></i>
+
+    <input
+      pInputText
+      placeholder="Tìm kiếm site..."
+      (input)="dt2.filter($event.target.value, 'application_name', 'contains')"
+    />
+  </div>
+
+  <div class="site-selects">
+    <select (change)="dt2.filter($any($event.target).value, 'type', 'equals')">
+      <option value="">Loại</option>
+      <option value="1">Website</option>
+      <option value="2">WebAPI</option>
+      <option value="3">WindowsService</option>
+      <option value="4">WorkerService</option>
+      <option value="5">DesktopApp</option>
+      <option value="6">MobileApp</option>
+    </select>
+
+    <select (change)="dt2.filter($any($event.target).value, 'status', 'equals')">
+      <option value="">Trạng thái</option>
+      <option value="1">Run</option>
+      <option value="0">Pause</option>
+      <option value="-1">Stop</option>
+    </select>
+  </div>
+</div>
+<div class="table-container">
+  <p-table
+    #dt2
+    [value]="sites"
+    dataKey="id"
+    [rows]="15"
+    [paginator]="true"
+    [rowHover]="true"
+    [showCurrentPageReport]="true"
+    currentPageReportTemplate="Hiển thị từ {first} đến {last} trên {totalRecords} bản ghi"
+  >
+    <ng-template #header>
+      <tr>
+        <th>Tên ứng dụng</th>
+        <th>URL Site</th>
+        <th>Loại</th>
+        <th>Trạng thái</th>
+        <th>IP Server</th>
+        <th>IP Server nội bộ</th>
+        <th>Đường dẫn thư mục</th>
+        <th>Tài khoản</th>
+        <th>Ghi chú</th>
+        <th>Thao tác</th>
+      </tr>
+    </ng-template>
+
+    <ng-template #body let-site>
+      <tr>
+        <td>{{ site.application_name }}</td>
+        <td>
+          <a href="{{ site.url_site }}" target="_blank">{{ site.url_site }}</a>
+        </td>
+        <td>
+          <span class="site-type-badge" [ngClass]="'site-type-' + site.type">
+            {{ getSiteTypes(site.type) }}
+          </span>
+        </td>
+
+        <td>
+          <span
+            class="site-status"
+            [ngClass]="'site-status-' + getSiteStatuses(+site.status).toLowerCase()"
+          >
+            <span class="status-dot"></span>
+            {{ getSiteStatuses(+site.status) }}
+          </span>
+        </td>
+        <td>
+          @if (getPublicIps(site.ip_server).length > 0) {
+            <span class="public-ip-display">
+              <span class="public-ip-badge">
+                {{ getPublicIps(site.ip_server)[0] }}
+              </span>
+
+              @if (getPublicIps(site.ip_server).length > 1) {
+                @if (isIpExpanded(site.id)) {
+                  <span class="public-ip-extra">
+                    @for (ip of getPublicIps(site.ip_server).slice(1); track ip) {
+                      <span class="public-ip-badge">
+                        {{ ip }}
+                      </span>
+                    }
+                  </span>
+                  <button
+                    type="button"
+                    class="public-ip-collapse"
+                    (click)="togglePublicIpDisplay(site.id)"
+                  >
+                    <i class="fa-solid fa-minus"></i>
+                  </button>
+                } @else {
+                  <button
+                    type="button"
+                    class="public-ip-expand"
+                    (click)="togglePublicIpDisplay(site.id)"
+                  >
+                    +{{ getPublicIps(site.ip_server).length - 1 }}
+                  </button>
+                }
+              }
+            </span>
+          } @else {
+            <span class="empty-value">Chưa cập nhật</span>
+          }
+        </td>
+        <td>{{ site.ip_server_local }}</td>
+        <td>{{ site.folder_path }}</td>
+        <td>
+          <button class="site-account-button" (click)="('getpass://{{ site.id }}')">
+            <span class="site-account-value">{{ site.account_info }}</span>
+            <i class="fa-regular fa-copy"></i>
+          </button>
+        </td>
+        <td>
+          <span class="site-note">
+            <span class="site-note-badge">
+              <i class="fa-regular fa-note-sticky"></i>
+              <span>Ghi chú</span>
+            </span>
+            <span class="site-note-tooltip">{{ site.note }}</span>
+          </span>
+        </td>
+        <td></td>
+      </tr>
+    </ng-template>
+
+    <ng-template #emptymessage>
+      <tr>
+        <td colspan="8" style="text-align: center">Không tìm thấy sản phẩm.</td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>

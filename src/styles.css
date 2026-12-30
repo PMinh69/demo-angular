@@ -1,1 +1,344 @@
 /* You can add global styles to this file, and also import other style files */
+@import "primeicons/primeicons.css";
+@import "primeicons/primeicons.css";
+@import "primeflex/primeflex.css";
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body,
+html {
+  height: 100%;
+  background-color: #0A0E1A;
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.app-container {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* SIDEBAR */
+aside.sidebar {
+  width: 75px;
+  height: calc(100vh - 70px);
+  position: fixed;
+  left: 0;
+  top: 70px;
+  bottom: 0;
+  z-index: 10;
+  background-color: #111828;
+  border-right: 1px solid #1f2937;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  transition: width 0.25s ease;
+}
+
+aside.sidebar:hover {
+  width: 200px;
+}
+
+.sidebar-header {
+  padding: 20px 0px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #3b82f6;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.sidebar-header > span:last-child,
+.sidebar-menu button span {
+  display: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+aside.sidebar:hover .sidebar-header > span:last-child,
+aside.sidebar:hover .sidebar-menu button span {
+  display: inline;
+  opacity: 1;
+}
+
+aside.sidebar:hover .sidebar-header {
+  padding: 20px;
+  justify-content: flex-start;
+}
+
+.brand-avatar {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background-color: #2563eb;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.sidebar-menu {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 20px 10px;
+  flex-grow: 1;
+}
+
+.sidebar-menu a {
+  text-decoration: none;
+  color: #9ca3af;
+  
+}
+
+.sidebar-menu button {
+  color: #9ca3af;
+  width: 100%;
+  border: 0;
+  border-radius: 6px;
+  background-color: transparent;
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 15px;
+  transition: 0.3s;
+  justify-content: center;
+}
+
+aside.sidebar:hover .sidebar-menu button {
+  justify-content: flex-start;
+}
+
+.sidebar-menu button i {
+  width: 16px;
+  text-align: center;
+}
+
+.sidebar-menu button.active {
+  background-color: #082F49;
+  color: #7DD3FC;
+}
+
+.sidebar-menu button:hover {
+  background-color: #223050;
+  color: #ffffff;
+}
+
+.sidebar-menu button.active:hover {
+  background-color: #0d4970;
+  color: #7DD3FC;
+}
+
+.sidebar-menu button:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* MAIN WRAPPER */
+.main-wrapper {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: calc(100% - 75px);
+  margin-left: 75px;
+  padding-top: 70px;
+  overflow: hidden;
+}
+
+/* HEADER */
+header.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 70px;
+  background-color: #0F1524;
+  border-bottom: 1px solid #1f2937;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30px;
+  flex-shrink: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #3b82f6;
+  font-size: 1.1rem;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.header-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+}
+
+.avatar {
+  width: 35px;
+  height: 35px;
+  background-color: #2563eb;
+  border: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  #user-email {
+    display: none;
+  }
+
+  aside.sidebar,
+  aside.sidebar:hover {
+    width: 100%;
+    height: 64px;
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    border-top: 1px solid #1f2937;
+    border-right: 0;
+  }
+
+  aside.sidebar > div {
+    width: 100%;
+  }
+
+  .sidebar-menu,
+  aside.sidebar:hover .sidebar-menu {
+    height: 64px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+    gap: 0;
+    padding: 0 8px;
+  }
+
+  .sidebar-menu a {
+    width: 64px;
+  }
+
+  .sidebar-menu button,
+  aside.sidebar:hover .sidebar-menu button {
+    width: 64px;
+    height: 48px;
+    justify-content: center;
+    padding: 12px;
+  }
+
+  .sidebar-menu button span,
+  aside.sidebar:hover .sidebar-menu button span {
+    display: none;
+  }
+
+  .sidebar-menu button i {
+    font-size: 18px;
+  }
+
+  .main-wrapper {
+    width: 100%;
+    margin-left: 0;
+    padding-bottom: 64px;
+  }
+}
+
+.empty-value {
+  color: #64748b;
+  font-style: italic;
+}
+
+.user-menu {
+  position: relative;
+}
+
+.user-menu::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 180px;
+  height: 12px;
+}
+
+.user-dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  width: 180px;
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid #1f2937;
+  border-radius: 6px;
+  background-color: #111828;
+  z-index: 10;
+}
+
+.user-menu:hover .user-dropdown,
+.user-menu:focus-within .user-dropdown {
+  display: flex;
+}
+
+.user-dropdown span {
+  overflow: hidden;
+  color: #94a3b8;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-dropdown button {
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 6px;
+  background-color: #3d1414;
+  color: #fb7185;
+  font: inherit;
+  cursor: pointer;
+}
+
+.user-dropdown button:hover {
+  background-color: #542020;
+}
+
+/* MAIN CONTENT */
+main#main-content {
+  flex-grow: 1;
+  padding: 20px 30px;
+  overflow-y: auto;
+  color: #ffffff;
+}
+
+.validation-error {
+  color: #dc3545;
+  font-size: 13px;
+  margin-top: 5px;
+}

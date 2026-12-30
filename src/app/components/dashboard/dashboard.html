@@ -1,0 +1,57 @@
+<div class="card">
+  <p-table
+    #dt2
+    [value]="products"
+    dataKey="id"
+    [rows]="10"
+    [loading]="loading"
+    [paginator]="true"
+    [globalFilterFields]="['name']"
+    [tableStyle]="{ 'min-width': '75rem' }"
+  >
+    <ng-template #caption>
+      <div class="flex">
+        <p-iconfield iconPosition="left" class="ml-auto">
+          <p-inputicon>
+            <i class="pi pi-search"></i>
+          </p-inputicon>
+          <input
+            pInputText
+            type="text"
+            (input)="dt2.filterGlobal($event.target.value, 'contains')"
+            placeholder="Search keyword"
+          />
+        </p-iconfield>
+      </div>
+    </ng-template>
+    <ng-template #header>
+      <tr>
+        <th style="width: 22%">Tên dự án</th>
+        <th style="width: 22%">Mô tả</th>
+        <th style="width: 22%">Đội phụ trách</th>
+        <th style="width: 22%">Đối tác</th>
+        <th style="width: 22%">Main Server</th>
+        <th style="width: 22%">Môi trường</th>
+        <th style="width: 22%">Trạng thái</th>
+        <th style="width: 22%">Thao tác</th>
+      </tr>
+    </ng-template>
+    <ng-template #body let-product>
+      <tr>
+        <td>{{ product.name }}</td>
+        <td>{{ product.description }}</td>
+        <td>{{ product.team_code }}</td>
+        <td>{{ product.partner_name }}</td>
+        <td>{{ product.main_server }}</td>
+        <td>{{ getEnvironmentName(+product.environment_type) }}</td>
+        <td>{{ getStatus(product.is_live) }}</td>
+        <td></td>
+      </tr>
+    </ng-template>
+    <ng-template #emptymessage>
+      <tr>
+        <td colspan="5">No customers found.</td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>

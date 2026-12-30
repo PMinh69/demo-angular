@@ -1,0 +1,166 @@
+<div class="product-actions">
+  <button class="product-action product-action-add" type="button">
+    <i class="fa-solid fa-plus"></i>
+    <span>Thêm sản phẩm</span>
+  </button>
+</div>
+
+<div class="product-filter-card">
+  <div class="product-search">
+    <i class="fa-solid fa-magnifying-glass"></i>
+
+    <input
+      pInputText
+      placeholder="Tìm kiếm sản phẩm..."
+      (input)="dt2.filter($event.target.value, 'name', 'contains')"
+    />
+  </div>
+
+  <div class="product-selects">
+    <select (change)="dt2.filter($any($event.target).value, 'team_code', 'equals')">
+      <option value="">Đội phụ trách</option>
+      <option value="team1">Team 1</option>
+      <option value="team2">Team 2</option>
+      <option value="team3">Team 3</option>
+      <option value="team6">Team 6</option>
+      <option value="mscscrum">Mscscrum</option>
+    </select>
+
+    <select (change)="dt2.filter($any($event.target).value === 'true', 'is_live', 'equals')">
+      <option value="">Trạng thái</option>
+      <option value="true">Active</option>
+      <option value="false">Inactive</option>
+    </select>
+
+    <select (change)="dt2.filter(+$any($event.target).value, 'environment_type', 'equals')">
+      <option value="">Môi trường</option>
+      <option value="0">Test</option>
+      <option value="1">Test UAT</option>
+      <option value="2">Product</option>
+    </select>
+  </div>
+</div>
+
+<div class="table-container">
+  <p-table
+    #dt2
+    [value]="products"
+    dataKey="id"
+    [rows]="15"
+    [paginator]="true"
+    [rowHover]="true"
+    [globalFilterFields]="['name', 'description', 'team_code', 'partner_name', 'main_server']"
+    [showCurrentPageReport]="true"
+    currentPageReportTemplate="Hiển thị từ {first} đến {last} trên {totalRecords} bản ghi"
+    [tableStyle]="{ 'min-width': '900px' }"
+  >
+    <ng-template #header>
+      <tr>
+        <th pSortableColumn="name">
+          <div class="flex items-center gap-2">
+            Tên dự án
+            <p-sortIcon field="name" />
+          </div>
+        </th>
+        <th pSortableColumn="description">
+          <div class="flex items-center gap-2">
+            Mô tả
+            <p-sortIcon field="description" />
+          </div>
+        </th>
+        <th pSortableColumn="team">
+          <div class="flex items-center gap-2">
+            Đội phụ trách
+            <p-sortIcon field="team" />
+          </div>
+        </th>
+        <th pSortableColumn="partner">
+          <div class="flex items-center gap-2">
+            Đối tác
+            <p-sortIcon field="partner" />
+          </div>
+        </th>
+        <th pSortableColumn="server">
+          <div class="flex items-center gap-2">
+            Main Server
+            <p-sortIcon field="server" />
+          </div>
+        </th>
+        <th pSortableColumn="status">
+          <div class="flex items-center gap-2">
+            Trạng thái
+            <p-sortIcon field="status" />
+          </div>
+        </th>
+        <th pSortableColumn="action">
+          <div class="flex items-center gap-2">
+            Thao tác
+            <p-sortIcon field="action" />
+          </div>
+        </th>
+      </tr>
+    </ng-template>
+
+    <ng-template #body let-product>
+      <tr>
+        <td>
+          <span class="product-name">{{ product.name }}</span>
+        </td>
+
+        <td>{{ product.description }}</td>
+
+        <td>
+          <span class="product-entity-tag" [ngClass]="getTeamClass(product.team_code)">
+            {{ product.team_code }}
+          </span>
+        </td>
+
+        <td>{{ product.partner_name }}</td>
+
+        <td>
+          <span class="product-server">
+            {{ product.main_server }}
+          </span>
+        </td>
+
+        <td>
+          <span class="env-badge" [ngClass]="'env-' + product.environment_type">
+            {{ getEnvironmentName(+product.environment_type) }}
+          </span>
+        </td>
+
+        <td>
+          <span
+            class="product-status"
+            [ngClass]="product.is_live ? 'badge-active' : 'badge-inactive'"
+          >
+            <span class="status-dot"></span>
+            {{ getStatus(product.is_live) }}
+          </span>
+        </td>
+
+        <td>
+          <div class="product-table-button">
+            <button class="product-row-button product-detail" type="button">
+              <i class="fa-solid fa-eye"></i>
+            </button>
+
+            <button class="product-row-button product-update" type="button">
+              <i class="fa-solid fa-pen"></i>
+            </button>
+
+            <button class="product-row-button product-delete" type="button">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+
+    <ng-template #emptymessage>
+      <tr>
+        <td colspan="8" style="text-align: center">Không tìm thấy sản phẩm.</td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>
